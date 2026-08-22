@@ -1,0 +1,15 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.idea/
+*.db
+.env
+venv/
+.venv/
+booking.db
+*.log

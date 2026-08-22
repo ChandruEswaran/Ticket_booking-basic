@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="alert alert-success">
+  <h4>Booking Successful 🎉</h4>
+  <p>Thank you, {{ name }}! Your ticket for <b>{{ route }}</b> on <b>{{ travel_date }}</b> has been booked.</p>
+  <p><b>Seats:</b> {{ seats }}</p>
+  <p>A confirmation has been sent to <b> <i> {{ email or 'your email' }} </i> </b>.</p>  <!-- FIXED: Use {{ email }} and added fallback -->
+</div>
+<a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+{% endblock %}

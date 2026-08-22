@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero-section">
+  <div class="hero-content">
+    <h1 class="hero-title">Your Recent Bus Bookings</h1>
+    <p class="hero-subtitle">Track your journeys, manage tickets, and plan your next adventure!</p>
+    <img src="{{ url_for('static', filename='images/bus-hero.jpg') }}" alt="Bus on a scenic route" class="hero-image" onerror="this.src='static/images/Luxury bus.jpg'">
+  </div>
+</section>
+
+<div class="container">
+  <div class="summary-card">
+    <h3>Booking Overview</h3>
+    <div class="summary-stats">
+      <div class="stat-item">
+        <i class="fas fa-bus"></i>
+        <span>{{ bookings|length }} Active Bookings</span>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Upcoming Trips</span>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-ticket-alt"></i>
+        <span>Total Seats Booked: {{ bookings|sum(attribute='seats') if bookings else 0 }}</span>
+      </div>
+    </div>
+  </div>
+
+  {% if bookings %}
+
+    <div class="bookings-grid">
+      {% for b in bookings %}
+        <div class="booking-card">
+          <div class="card-header">
+            <img src="{{ url_for('static', filename='images/route-map.jpg') }}" alt="Route map for {{ b.bus_route }}" class="route-image" onerror="this.src='static/images/Mechinside.jpg'">
+            <div class="card-title">
+              <h4>{{ b.bus_route }}</h4>
+              <p class="travel-date"><i class="fas fa-calendar-day"></i> {{ b.travel_date }}</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="user-info">
+              <img src="{{ url_for('static', filename='images/user-avatar.jpg') }}" alt="User avatar" class="user-avatar" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed={{ b.name|urlencode }}'">
+              
+              <div class="user-details">
+                <p><strong>{{ b.name }}</strong></p>
+                <p><i class="fas fa-envelope"></i> {{ b.email }}</p>
+                <p><i class="fas fa-phone"></i> {{ b.phone }}</p>
+              </div>
+            </div>
+            <div class="booking-details">
+              <div class="detail-item">
+                <i class="fas fa-chair"></i>
+                <span>{{ b.seats }} Seat(s)</span>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-clock"></i>
+                <span>Booked: {{ b.booking_date }}</span>
+              </div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: {{ (b.seats / 50) * 100 }}%;"></div>
+              <span class="progress-text">{{ b.seats }}/50 Seats</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <form action="{{ url_for('delete_booking', booking_id=b.id) }}" method="post" class="delete-form">
+              <button type="submit" class="btn btn-danger btn-sm" onclick="return 
+              confirm('Are you sure you want to delete this booking?')">
+                <i class="fas fa-trash"></i> Delete Booking
+              </button>
+            </form>
+            <button class="btn btn-light btn-sm" onclick="alert('Print ticket feature coming soon!')">
+              <i class="fas fa-print"></i> Print Ticket
+            </button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="no-bookings">
+      <img src="{{ url_for('static', filename='images/no-bookings.jpg') }}" alt="Empty bus station" class="no-bookings-image" onerror="this.src='static/images/Road view.jpg'">
+      <h3>No Bookings Yet</h3>
+      <p>Start your journey! Book a bus ticket and explore new destinations.</p>
+      <a href="{{ url_for('book') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Book Your First Trip
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}
