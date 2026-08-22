@@ -1,3 +1,0 @@
-theme: jekyll-theme-cayman
-title: book-ticket's homepage
-description: A simple Flask-based bus ticket booking web app that lets users book bus seats, validate their details, and view recent bookings.
