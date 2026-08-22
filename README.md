@@ -82,7 +82,3 @@ http://127.0.0.1:5000/
 
 - The app uses SQLite and creates the database automatically when the server starts.
 - A default secret key is used for development if `SECRET_KEY` is not set.
-
-## License
-
-This project is for educational/demo purposes.
